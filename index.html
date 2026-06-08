@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التعلم التفاعلي | مدرسة محمد بن راشد</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== المتغيرات العامة ==================== */
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #66bb6a;
+            --primary-dark: #1b5e20;
+            --secondary: #43a047;
+            --bg-main: #e8f5e9;
+            --bg-light: #f1f8e9;
+            --bg-white: #ffffff;
+            --text-dark: #000000;
+            --text-gray: #555555;
+            --border: #a5d6a7;
+            --success: #4caf50;
+            --error: #f44336;
+            --warning: #ff9800;
+            --gold: #d4af37;
+        }
+
+        /* ==================== الإعدادات العامة ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ==================== إخفاء/إظهار الأقسام ==================== */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================== صفحة الغلاف ==================== */
+        #coverSection {
+            display: block;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .cover-logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .cover-title {
+            font-size: 2.5em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cover-school {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cover-description {
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .input-group {
+            max-width: 400px;
+            margin: 20px auto;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid white;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-family: 'Cairo', sans-serif;
+            background: rgba(255,255,255,0.95);
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+            transform: scale(1.02);
+        }
+
+        #errorMsg {
+            display: none;
+            background: var(--error);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 400px;
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ==================== أقسام الوحدات ==================== */
+        .unit-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .unit-badge {
+            font-size: 3em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .unit-title {
+            font-size: 2em;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .unit-subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        /* ==================== صندوق المحتوى ==================== */
+        .content-box {
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 0 0 15px 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .content-box h3 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--border);
+        }
+
+        .text-content {
+            font-size: 1.15em;
+            line-height: 2;
+            color: var(--text-dark);
+            text-align: justify;
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        /* ==================== الجداول ==================== */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border: 1px solid var(--border);
+            font-size: 1em;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        .comparison-table tr:hover {
+            background: #c8e6c9;
+        }
+
+        /* ==================== الإنفوجرافيك ==================== */
+        .infographic-container {
+            width: 100%;
+            overflow-x: auto;
+            text-align: center;
+            margin: 25px 0;
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .infographic-container svg {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ==================== الأسئلة ==================== */
+        .question-card {
+            background: white;
+            border: 3px solid var(--border);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+
+        .q-number {
+            background: var(--bg-light);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            border: 2px solid var(--border);
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            text-align: right;
+            font-size: 1.1em;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: var(--bg-light);
+            transition: width 0.3s;
+            z-index: 0;
+        }
+
+        .option-btn:hover:not(:disabled)::before {
+            width: 100%;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .option-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .option-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .option-btn.correct {
+            background: #c8e6c9;
+            border-color: var(--success);
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            background: #ffcdd2;
+            border-color: var(--error);
+        }
+
+        /* ==================== التغذية الراجعة ==================== */
+        #feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 700;
+            animation: slideDown 0.5s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-correct {
+            background: #c8e6c9;
+            color: #1b5e20;
+            border: 3px solid var(--success);
+        }
+
+        .feedback-wrong {
+            background: #ffcdd2;
+            color: #b71c1c;
+            border: 3px solid var(--error);
+        }
+
+        .feedback-explanation {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid rgba(0,0,0,0.1);
+            font-weight: 400;
+            font-size: 0.95em;
+        }
+
+        /* ==================== أزرار التنقل ==================== */
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #nextQuestionBtn,
+        #nextUnitBtn,
+        #finishBtn {
+            display: none;
+        }
+
+        /* ==================== صفحة النتيجة ==================== */
+        .result-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 4em;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .result-percentage {
+            font-size: 2em;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .result-grade {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+            background: var(--bg-light);
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+
+        /* ==================== الشهادة ==================== */
+        #certificateCanvas {
+            display: none;
+            max-width: 100%;
+            height: auto;
+            margin: 30px auto;
+            border: 5px solid var(--gold);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        #downloadCertBtn {
+            display: none;
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        #downloadCertBtn:hover {
+            background: #b8860b;
+            transform: scale(1.05);
+        }
+
+        /* ==================== لوحة المعلم ==================== */
+        .teacher-dashboard {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-stat {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .dashboard-stat-number {
+            font-size: 2.5em;
+            font-weight: 900;
+        }
+
+        .dashboard-stat-label {
+            font-size: 1em;
+            margin-top: 10px;
+            opacity: 0.95;
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .students-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            font-weight: 700;
+        }
+
+        .students-table td {
+            padding: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .students-table tr:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        /* ==================== التذييل ==================== */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: var(--primary-dark);
+            color: white;
+            margin-top: 50px;
+            font-size: 0.95em;
+        }
+
+        .footer a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* ==================== Responsive ==================== */
+        @media (max-width: 768px) {
+            .cover-title { font-size: 1.8em; }
+            .unit-title { font-size: 1.5em; }
+            .question-text { font-size: 1.1em; }
+            .result-score { font-size: 3em; }
+            .container { padding: 10px; }
+            .content-box { padding: 20px; }
+            .question-card { padding: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .cover-title { font-size: 1.5em; }
+            .btn-primary { padding: 15px 30px; font-size: 1.1em; }
+            .option-btn { font-size: 1em; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== صفحة الغلاف ==================== -->
+    <div class="section" id="coverSection">
+        <div class="cover-logo">🎓</div>
+        <h1 class="cover-title" id="activityTitle">التحول الرقمي في التعليم</h1>
+        <p class="cover-school">🏫 مدرسة محمد بن راشد الحلقة الثالثة – بنين – دبي</p>
+        <p class="cover-description" id="activityDescription">
+            استعد لرحلة تعليمية تفاعلية مميزة! ستختبر معلوماتك من خلال 5 وحدات تعليمية 
+            تحتوي على 25 سؤالاً متنوعاً، وستحصل على شهادة إنجاز احترافية في النهاية.
+        </p>
+
+        <div class="input-group">
+            <label for="studentName">اسم الطالب *</label>
+            <input type="text" id="studentName" placeholder="أدخل اسمك الكامل" required>
+        </div>
+
+        <div class="input-group">
+            <label for="studentGrade">الشعبة *</label>
+            <input type="text" id="studentGrade" placeholder="مثال: 9-1" required>
+        </div>
+
+        <div id="errorMsg">⚠️ يرجى إدخال جميع البيانات المطلوبة</div>
+
+        <button class="btn-primary" id="startBtn">ابدأ النشاط ▶</button>
+    </div>
+
+    <!-- ==================== الوحدات الخمس ==================== -->
+    <div id="unitsContainer"></div>
+
+    <!-- ==================== صفحة النتيجة ==================== -->
+    <div class="section" id="resultSection">
+        <div class="container">
+            <div class="result-container">
+                <h1 style="color: var(--primary); font-size: 2.5em; margin-bottom: 20px;">
+                    🎉 أحسنت! لقد أكملت النشاط
+                </h1>
+                
+                <div class="result-score" id="finalScore">0</div>
+                <div class="result-percentage" id="finalPercentage">0%</div>
+                <div class="result-grade" id="finalGrade"></div>
+
+                <div class="result-stats">
+                    <div class="stat-box">
+                        <div class="stat-number" id="correctCount">0</div>
+                        <div class="stat-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="wrongCount">0</div>
+                        <div class="stat-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="timeTaken">0</div>
+                        <div class="stat-label">الوقت المستغرق</div>
+                    </div>
+                </div>
+
+                <canvas id="certificateCanvas"></canvas>
+                <button id="downloadCertBtn">📥 تحميل الشهادة</button>
+                
+                <div class="navigation-buttons" style="margin-top: 30px;">
+                    <button class="btn-secondary" onclick="location.reload()">🔄 بدء نشاط جديد</button>
+                    <button class="btn-secondary" onclick="showTeacherDashboard()">👨‍🏫 لوحة المعلم</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== لوحة المعلم ==================== -->
+    <div class="section" id="teacherSection">
+        <div class="container">
+            <div class="teacher-dashboard">
+                <h1 style="color: var(--primary); text-align: center; margin-bottom: 30px;">
+                    👨‍🏫 لوحة تحكم المعلم
+                </h1>
+
+                <div class="dashboard-stats" id="dashboardStats"></div>
+
+                <h2 style="color: var(--primary); margin: 30px 0 20px;">📊 سجل الطلاب</h2>
+                <div style="overflow-x: auto;">
+                    <table class="students-table" id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>الاسم</th>
+                                <th>الشعبة</th>
+                                <th>الدرجة</th>
+                                <th>النسبة</th>
+                                <th>التقييم</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="navigation-buttons" style="margin-top: 30px;">
+                    <button class="btn-secondary" onclick="clearAllData()">🗑️ مسح جميع البيانات</button>
+                    <button class="btn-secondary" onclick="showSection('resultSection')">⬅️ رجوع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== التذييل ==================== -->
+    <div class="footer">
+        تصميم: <a href="#">رائد السقار</a> | 
+        🎓 مدرسة محمد بن راشد الحلقة الثالثة – بنين – دبي | 
+        2025
+    </div>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        // ==================== بنية البيانات الأساسية ====================
+        const appState = {
+            currentUnit: 0,
+            currentQuestion: 0,
+            answeredInUnit: 0,
+            answers: [],
+            score: 0,
+            studentName: '',
+            studentGrade: '',
+            startTime: null
+        };
+
+        // ==================== بيانات الوحدات ====================
+        const units = [
+            {
+                id: 1,
+                title: "الوحدة الأولى: التذكّر",
+                bloomLevel: "تذكّر",
+                badge: "📘",
+                emoji: "📖",
+                contentType: "text",
+                content: `
+                    <h4 style="color: var(--primary); margin-bottom: 15px; font-size: 1.4em;">مفهوم التحول الرقمي في التعليم</h4>
+                    <p style="margin-bottom: 15px;">
+                        يُعد التحول الرقمي في التعليم أحد أهم التوجهات الحديثة التي تشهدها المؤسسات التعليمية حول العالم، 
+                        حيث يمثل عملية شاملة ومتكاملة تهدف إلى دمج التقنيات الرقمية الحديثة في جميع جوانب العملية التعليمية، 
+                        بدءاً من طرق التدريس والتقييم، وصولاً إلى إدارة المؤسسات التعليمية وتواصلها مع الطلاب وأولياء الأمور.
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        وقد جاء هذا التحول استجابة للتطورات التكنولوجية المتسارعة في القرن الحادي والعشرين، 
+                        حيث أصبحت التكنولوجيا جزءاً لا يتجزأ من حياتنا اليومية، ومن الطبيعي أن تنعكس هذه التطورات 
+                        على القطاع التعليمي الذي يُعد حجر الأساس في بناء المجتمعات المتقدمة.
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        يتضمن التحول الرقمي عدة مكونات أساسية، منها: البنية التحتية التكنولوجية، 
+                        والمنصات التعليمية الإلكترونية، والمحتوى الرقمي التفاعلي، وأنظمة إدارة التعلم، 
+                        بالإضافة إلى تطوير كفاءات المعلمين والطلاب في استخدام هذه التقنيات.
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        وتجدر الإشارة إلى أن التحول الرقمي ليس مجرد استبدال الكتب الورقية بأجهزة لوحية، 
+                        بل هو تغيير جذري في فلسفة التعليم وطرقه، حيث يتحول الطالب من متلقٍ سلبي 
+                        إلى مشارك فعال في عملية التعلم، ويصبح المعلم موجهاً ومرشداً بدلاً من كونه مصدراً وحيداً للمعرفة.
+                    </p>
+                    <p>
+                        وقد أثبتت الدراسات الحديثة أن التعليم الرقمي يساهم في تحسين نواتج التعلم، 
+                        وزيادة دافعية الطلاب، وتطوير مهارات التفكير النقدي والإبداعي، 
+                        بالإضافة إلى تمكين التعلم الذاتي والتعليم المستمر مدى الحياة.
+                    </p>
+                `,
+                questions: [
+                    {
+                        text: "ما هو الهدف الرئيسي من التحول الرقمي في التعليم وفقاً للنص؟",
+                        options: [
+                            "دمج التقنيات الرقمية في جميع جوانب العملية التعليمية بشكل شامل ومتكامل",
+                            "استبدال الكتب الورقية بأجهزة لوحية حديثة في جميع الصفوف الدراسية",
+                            "تقليل عدد المعلمين في المدارس واستخدام البرامج التعليمية بدلاً منهم",
+                            "زيادة عدد الساعات الدراسية وإضافة مواد تقنية جديدة للمنهج"
+                        ],
+                        correctIndex: 0,
+                        explanation: "التحول الرقمي هو عملية شاملة لدمج التقنيات في جميع جوانب التعليم، وليس مجرد استبدال الكتب بأجهزة."
+                    },
+                    {
+                        text: "أي مما يلي يُعد من المكونات الأساسية للتحول الرقمي في التعليم؟",
+                        options: [
+                            "البنية التحتية التكنولوجية والمنصات التعليمية الإلكترونية والمحتوى الرقمي",
+                            "زيادة عدد المباني المدرسية وتوسيع الفصول الدراسية التقليدية",
+                            "تقليل عدد المواد الدراسية والتركيز على المواد التقنية فقط",
+                            "إلغاء نظام الدرجات واستبداله بنظام الحضور والغياب فقط"
+                        ],
+                        correctIndex: 0,
+                        explanation: "المكونات الأساسية تشمل البنية التحتية والمنصات والمحتوى الرقمي وأنظمة إدارة التعلم."
+                    },
+                    {
+                        text: "كيف يتغير دور الطالب في بيئة التعليم الرقمي وفقاً للنص؟",
+                        options: [
+                            "يتحول من متلقٍ سلبي إلى مشارك فعال في عملية التعلم والتعليم",
+                            "يصبح مسؤولاً عن تقييم المعلمين واختيار المواد الدراسية فقط",
+                            "يتحول إلى مراقب لعملية التدريس دون المشاركة الفعلية فيها",
+                            "يصبح معتمداً كلياً على التكنولوجيا دون الحاجة للمعلمين"
+                        ],
+                        correctIndex: 0,
+                        explanation: "الطالب يصبح مشاركاً فعالاً وليس متلقياً سلبياً في بيئة التعليم الرقمي."
+                    },
+                    {
+                        text: "ما الدور الجديد للمعلم في ظل التحول الرقمي للتعليم؟",
+                        options: [
+                            "موجهاً ومرشداً للطلاب بدلاً من كونه مصدراً وحيداً للمعرفة",
+                            "مسؤولاً عن صيانة الأجهزة التكنولوجية في الفصول الدراسية فقط",
+                            "مراقباً للطلاب أثناء استخدامهم للأجهزة اللوحية والحواسيب",
+                            "مسجلاً للحضور والغياب وإدارة النظام المدرسي اليومي"
+                        ],
+                        correctIndex: 0,
+                        explanation: "المعلم يصبح موجهاً ومرشداً وليس المصدر الوحيد للمعرفة في التعليم الرقمي."
+                    },
+                    {
+                        text: "ما الفوائد التي أثبتتها الدراسات الحديثة للتعليم الرقمي؟",
+                        options: [
+                            "تحسين نواتج التعلم وزيادة دافعية الطلاب وتطوير مهارات التفكير",
+                            "تقليل تكلفة التعليم بشكل كبير وإلغاء الحاجة للمباني المدرسية",
+                            "زيادة عدد الطلاب في الفصل الواحد دون التأثير على الجودة",
+                            "إلغاء الواجبات المنزلية والاعتماد على الاختبارات فقط"
+                        ],
+                        correctIndex: 0,
+                        explanation: "الدراسات أثبتت تحسين نواتج التعلم وزيادة الدافعية وتطوير مهارات التفكير."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "الوحدة الثانية: الفهم",
+                bloomLevel: "فهم",
+                badge: "💡",
+                emoji: "🧠",
+                contentType: "text",
+                content: `
+                    <h4 style="color: var(--primary); margin-bottom: 15px; font-size: 1.4em;">أبعاد التحول الرقمي وفوائده التعليمية</h4>
+                    <p style="margin-bottom: 15px;">
+                        لفهم التحول الرقمي في التعليم بشكل عميق، يجب النظر إليه من عدة أبعاد مترابطة، 
+                        حيث لا يقتصر على الجانب التقني فقط، بل يشمل أبعاداً تربوية وإدارية واجتماعية 
+                        تؤثر جميعها في نجاح العملية التعليمية وتحقيق الأهداف المرجوة منها.
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        البعد الأول هو البعد التقني، ويتمثل في توفير البنية التحتية اللازمة من أجهزة 
+                        وشبكات اتصال ومنصات تعليمية، وهذا البعد يُعد الأساس الذي تُبنى عليه بقية الأبعاد، 
+                        حيث لا يمكن تحقيق التحول الرقمي بدون بنية تحتية قوية وموثوقة.
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        البعد الثاني هو البعد التربوي، ويركز على تطوير طرق التدريس واستراتيجيات التعلم 
+                        لتتناسب مع البيئة الرقمية، حيث تتطلب هذه البيئة أساليب تدريس تفاعلية تعتمد 
+                        على المشاركة النشطة للطلاب وتشجع على التعلم التعاوني والاستكشافي.
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        البعد الثالث هو البعد الإداري، ويشمل تطوير أنظمة إدارة المؤسسات التعليمية 
+                        لتصبح أكثر كفاءة وشفافية، مما يسهل عملية اتخاذ القرارات ومتابعة أداء الطلاب 
+                        والمعلمين، وتحسين التواصل بين جميع أطراف العملية التعليمية.
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        أما الفوائد التعليمية للتحول الرقمي فهي متعددة ومتنوعة، حيث يتيح التعليم الرقمي 
+                        فرصاً للتعلم الذاتي والتعليم المستمر، ويمكن الطلاب من الوصول إلى مصادر معرفية 
+                        غنية ومتنوعة، كما يوفر مرونة في زمان ومكان التعلم تناسب احتياجات جميع الطلاب.
+                    </p>
+                    <p>
+                        بالإضافة إلى ذلك، يساهم التحول الرقمي في تطوير مهارات القرن الحادي والعشرين 
+                        مثل التفكير النقدي والإبداع والتعاون والتواصل، وهي مهارات أساسية يحتاجها 
+                        الطلاب للنجاح في حياتهم المهنية والشخصية في المستقبل.
+                    </p>
+                `,
+                questions: [
+                    {
+                        text: "لماذا يُعد البعد التقني أساساً لبقية أبعاد التحول الرقمي في التعليم؟",
+                        options: [
+                            "لأنه يوفر البنية التحتية اللازمة من أجهزة وشبكات ومنصات تعليمية",
+                            "لأنه يقلل من تكلفة التعليم بشكل كبير ويجعله متاحاً للجميع",
+                            "لأنه يلغي الحاجة للمعلمين ويجعل الطلاب يتعلمون ذاتياً فقط",
+                            "لأنه يزيد من عدد الساعات الدراسية ويضيف مواد جديدة للمنهج"
+                        ],
+                        correctIndex: 0,
+                        explanation: "البعد التقني هو الأساس لأنه يوفر البنية التحتية التي تُبنى عليها بقية الأبعاد."
+                    },
+                    {
+                        text: "ما الذي يركز عليه البعد التربوي في التحول الرقمي للتعليم؟",
+                        options: [
+                            "تطوير طرق التدريس واستراتيجيات التعلم لتناسب البيئة الرقمية",
+                            "شراء أحدث الأجهزة التكنولوجية وتوزيعها على جميع الطلاب",
+                            "زيادة عدد الاختبارات الإلكترونية وتقليل الاختبارات الورقية",
+                            "تدريب المعلمين على استخدام البرامج الإدارية فقط دون التدريس"
+                        ],
+                        correctIndex: 0,
+                        explanation: "البعد التربوي يركز على تطوير طرق التدريس لتناسب البيئة الرقمية."
+                    },
+                    {
+                        text: "كيف يساهم البعد الإداري في نجاح التحول الرقمي للتعليم؟",
+                        options: [
+                            "بتطوير أنظمة الإدارة لتصبح أكثر كفاءة وشفافية في اتخاذ القرارات",
+                            "بتقليل عدد الموظفين الإداريين والاعتماد على الأنظمة فقط",
+                            "بزيادة عدد الاجتماعات الإدارية ومناقشة جميع التفاصيل الدقيقة",
+                            "بتقليل صلاحيات المديرين ونقلها للأنظمة الإلكترونية تلقائياً"
+                        ],
+                        correctIndex: 0,
+                        explanation: "البعد الإداري يطور الأنظمة لتكون أكثر كفاءة وشفافية في اتخاذ القرارات."
+                    },
+                    {
+                        text: "ما الفائدة الرئيسية للتعلم الذاتي في بيئة التعليم الرقمي؟",
+                        options: [
+                            "يمكن الطلاب من الوصول لمصادر معرفية غنية والتعلم حسب احتياجاتهم",
+                            "يلغي الحاجة للمعلمين تماماً ويجعل الطلاب يتعلمون بمفردهم فقط",
+                            "يقلل من عدد الساعات الدراسية ويوفر وقتاً أكبر للترفيه",
+                            "يركز على الحفظ والتكرار بدلاً من الفهم والاستيعاب العميق"
+                        ],
+                        correctIndex: 0,
+                        explanation: "التعلم الذاتي يمكن الطلاب من الوصول لمصادر معرفية والتعلم حسب احتياجاتهم."
+                    },
+                    {
+                        text: "أي مهارات القرن الحادي والعشرين يطورها التحول الرقمي في التعليم؟",
+                        options: [
+                            "التفكير النقدي والإبداع والتعاون والتواصل بشكل أساسي ومتكامل",
+                            "الحفظ والتكرار والالتزام بالتعليمات دون السؤال أو النقاش",
+                            "الاعتماد على الآخرين وعدم تحمل المسؤولية الفردية في التعلم",
+                            "التركيز على المواد النظرية فقط وإهمال الجوانب العملية"
+                        ],
+                        correctIndex: 0,
+                        explanation: "التحول الرقمي يطور التفكير النقدي والإبداع والتعاون والتواصل."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "الوحدة الثالثة: التطبيق",
+                bloomLevel: "تطبيق",
+                badge: "🔧",
+                emoji: "⚙️",
+                contentType: "table",
+                content: `
+                    <h4 style="color: var(--primary); margin-bottom: 15px; font-size: 1.4em;">أدوات ومنصات التعليم الرقمي</h4>
+                    <p style="margin-bottom: 20px;">
+                        الجدول التالي يوضح أهم أدوات ومنصات التعليم الرقمي المستخدمة حالياً، 
+                        مع بيان وظيفة كل أداة ومزاياها الرئيسية في العملية التعليمية:
+                    </p>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>الأداة/المنصة</th>
+                                <th>الوظيفة الرئيسية</th>
+                                <th>المزايا التعليمية</th>
+                                <th>أمثلة تطبيقية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>أنظمة إدارة التعلم LMS</td>
+                                <td>إدارة المحتوى التعليمي ومتابعة تقدم الطلاب</td>
+                                <td>تنظيم المحتوى، تتبع الأداء، تقييم إلكتروني</td>
+                                <td>Google Classroom, Moodle, Blackboard</td>
+                            </tr>
+                            <tr>
+                                <td>فصول افتراضية</td>
+                                <td>عقد دروس مباشرة عبر الإنترنت</td>
+                                <td>تفاعل مباشر، مشاركة شاشة، تسجيل الدروس</td>
+                                <td>Zoom, Microsoft Teams, Google Meet</td>
+                            </tr>
+                            <tr>
+                                <td>أدوات التقييم الإلكتروني</td>
+                                <td>إنشاء اختبارات وتقييمات إلكترونية</td>
+                                <td>تصحيح تلقائي، تحليل نتائج، تغذية راجعة</td>
+                                <td>Kahoot, Quizizz, Google Forms</td>
+                            </tr>
+                            <tr>
+                                <td>منصات المحتوى التفاعلي</td>
+                                <td>إنشاء دروس وأنشطة تفاعلية</td>
+                                <td>جذب الانتباه، تعلم نشط، تنوع الوسائط</td>
+                                <td>Nearpod, Edpuzzle, Padlet</td>
+                            </tr>
+                            <tr>
+                                <td>أدوات التعاون الرقمي</td>
+                                <td>تمكين العمل الجماعي عن بُعد</td>
+                                <td>تعلم تعاوني، مشاركة أفكار، مشاريع جماعية</td>
+                                <td>Google Docs, Miro, Trello</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `,
+                questions: [
+                    {
+                        text: "ما الوظيفة الرئيسية لأنظمة إدارة التعلم LMS في العملية التعليمية؟",
+                        options: [
+                            "إدارة المحتوى التعليمي ومتابعة تقدم الطلاب بشكل منظم وشامل",
+                            "عقد دروس مباشرة عبر الإنترنت مع جميع الطلاب في وقت واحد",
+                            "إنشاء اختبارات إلكترونية فقط دون إدارة المحتوى التعليمي",
+                            "تمكين الطلاب من العمل الجماعي على المشاريع المشتركة فقط"
+                        ],
+                        correctIndex: 0,
+                        explanation: "أنظمة LMS تدير المحتوى التعليمي وتتابع تقدم الطلاب بشكل منظم."
+                    },
+                    {
+                        text: "أي ميزة تُعد من أهم مزايا الفصول الافتراضية في التعليم الرقمي؟",
+                        options: [
+                            "التفاعل المباشر مع المعلم ومشاركة الشاشة وتسجيل الدروس",
+                            "تقليل عدد الطلاب في الفصل الواحد لتحسين جودة التعليم",
+                            "إلغاء الحاجة للواجبات المنزلية والاعتماد على الدروس فقط",
+                            "زيادة عدد الساعات الدراسية بشكل تلقائي دون تخطيط"
+                        ],
+                        correctIndex: 0,
+                        explanation: "الفصول الافتراضية تتيح التفاعل المباشر ومشاركة الشاشة وتسجيل الدروس."
+                    },
+                    {
+                        text: "ما الفائدة الرئيسية من استخدام أدوات التقييم الإلكتروني مثل Kahoot؟",
+                        options: [
+                            "التصحيح التلقائي وتحليل النتائج وتقديم تغذية راجعة فورية",
+                            "زيادة عدد الاختبارات الشهرية دون زيادة عبء العمل على المعلم",
+                            "إلغاء الاختبارات الورقية تماماً والاعتماد على الإلكتروني فقط",
+                            "تقليل وقت الاختبارات إلى النصف دون التأثير على دقة التقييم"
+                        ],
+                        correctIndex: 0,
+                        explanation: "أدوات التقييم الإلكتروني توفر تصحيحاً تلقائياً وتحليلاً وتغذية راجعة."
+                    },
+                    {
+                        text: "كيف تساهم منصات المحتوى التفاعلي في تحسين عملية التعلم؟",
+                        options: [
+                            "تجذب انتباه الطلاب وتوفر تعلمًا نشطًا مع تنوع في الوسائط",
+                            "تقلل من عدد الدروس المطلوبة وتوفر وقتاً أكبر للطلاب",
+                            "تزيد من عدد الواجبات المنزلية لتحسين مستوى الطلاب",
+                            "تستبدل المعلمين ببرامج تعليمية تعمل تلقائياً دون تدخل"
+                        ],
+                        correctIndex: 0,
+                        explanation: "منصات المحتوى التفاعلي تجذب الانتباه وتوفر تعلمًا نشطًا بتنوع الوسائط."
+                    },
+                    {
+                        text: "ما الدور الرئيسي لأدوات التعاون الرقمي في التعليم الحديث؟",
+                        options: [
+                            "تمكين العمل الجماعي عن بُعد والتعلم التعاوني ومشاركة الأفكار",
+                            "تقليل عدد الطلاب في المجموعات لتحسين جودة العمل الجماعي",
+                            "زيادة عدد المشاريع الفردية بدلاً من المشاريع الجماعية",
+                            "إلغاء الحاجة للتواصل المباشر بين الطلاب والمعلمين"
+                        ],
+                        correctIndex: 0,
+                        explanation: "أدوات التعاون الرقمي تمكن العمل الجماعي عن بُعد والتعلم التعاوني."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "الوحدة الرابعة: التحليل",
+                bloomLevel: "تحليل",
+                badge: "🔍",
+                emoji: "📊",
+                contentType: "infographic",
+                content: `
+                    <h4 style="color: var(--primary); margin-bottom: 15px; font-size: 1.4em;">مراحل التحول الرقمي في المؤسسات التعليمية</h4>
+                    <p style="margin-bottom: 20px;">
+                        الإنفوجرافيك التالي يوضح المراحل الخمس للتحول الرقمي وكيفية الانتقال من المرحلة التقليدية إلى المرحلة المتقدمة:
+                    </p>
+                    <div class="infographic-container">
+                        <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                            <!-- الخلفية -->
+                            <rect width="800" height="500" fill="#f1f8e9"/>
+                            
+                            <!-- العنوان -->
+                            <text x="400" y="40" text-anchor="middle" font-family="Cairo,sans-serif" font-size="22" font-weight="bold" fill="#2e7d32">مراحل التحول الرقمي في التعليم</text>
+                            
+                            <!-- المرحلة 1 -->
+                            <rect x="50" y="70" width="140" height="80" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="10"/>
+                            <text x="120" y="95" text-anchor="middle" font-family="Cairo,sans-serif" font-size="14" font-weight="bold" fill="#1b5e20">المرحلة 1</text>
+                            <text x="120" y="115" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#333">التقليدية</text>
+                            <text x="120" y="135" text-anchor="middle" font-family="Cairo,sans-serif" font-size="9" fill="#555">تعليم ورقي</text>
+                            
+                            <!-- سهم 1 -->
+                            <line x1="190" y1="110" x2="220" y2="110" stroke="#43a047" stroke-width="3"/>
+                            <polygon points="220,110 210,105 210,115" fill="#43a047"/>
+                            
+                            <!-- المرحلة 2 -->
+                            <rect x="230" y="70" width="140" height="80" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2" rx="10"/>
+                            <text x="300" y="95" text-anchor="middle" font-family="Cairo,sans-serif" font-size="14" font-weight="bold" fill="#1b5e20">المرحلة 2</text>
+                            <text x="300" y="115" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#333">البداية</text>
+                            <text x="300" y="135" text-anchor="middle" font-family="Cairo,sans-serif" font-size="9" fill="#555">أجهزة محدودة</text>
+                            
+                            <!-- سهم 2 -->
+                            <line x1="370" y1="110" x2="400" y2="110" stroke="#43a047" stroke-width="3"/>
+                            <polygon points="400,110 390,105 390,115" fill="#43a047"/>
+                            
+                            <!-- المرحلة 3 -->
+                            <rect x="410" y="70" width="140" height="80" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2" rx="10"/>
+                            <text x="480" y="95" text-anchor="middle" font-family="Cairo,sans-serif" font-size="14" font-weight="bold" fill="#1b5e20">المرحلة 3</text>
+                            <text x="480" y="115" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#333">التكامل</text>
+                            <text x="480" y="135" text-anchor="middle" font-family="Cairo,sans-serif" font-size="9" fill="#555">منصات رقمية</text>
+                            
+                            <!-- سهم 3 -->
+                            <line x1="550" y1="110" x2="580" y2="110" stroke="#43a047" stroke-width="3"/>
+                            <polygon points="580,110 570,105 570,115" fill="#43a047"/>
+                            
+                            <!-- المرحلة 4 -->
+                            <rect x="590" y="70" width="140" height="80" fill="#81c784" stroke="#2e7d32" stroke-width="2" rx="10"/>
+                            <text x="660" y="95" text-anchor="middle" font-family="Cairo,sans-serif" font-size="14" font-weight="bold" fill="#1b5e20">المرحلة 4</text>
+                            <text x="660" y="115" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#333">الابتكار</text>
+                            <text x="660" y="135" text-anchor="middle" font-family="Cairo,sans-serif" font-size="9" fill="#555">تعلم مخصص</text>
+                            
+                            <!-- المرحلة 5 -->
+                            <rect x="330" y="200" width="140" height="80" fill="#4caf50" stroke="#1b5e20" stroke-width="3" rx="10"/>
+                            <text x="400" y="225" text-anchor="middle" font-family="Cairo,sans-serif" font-size="14" font-weight="bold" fill="white">المرحلة 5</text>
+                            <text x="400" y="245" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="white">المتقدمة</text>
+                            <text x="400" y="265" text-anchor="middle" font-family="Cairo,sans-serif" font-size="9" fill="white">ذكاء اصطناعي</text>
+                            
+                            <!-- سهم للأسفل -->
+                            <line x1="400" y1="150" x2="400" y2="190" stroke="#43a047" stroke-width="3"/>
+                            <polygon points="400,190 395,180 405,180" fill="#43a047"/>
+                            
+                            <!-- خصائص المرحلة المتقدمة -->
+                            <rect x="100" y="320" width="600" height="150" fill="#ffffff" stroke="#2e7d32" stroke-width="2" rx="10"/>
+                            <text x="400" y="345" text-anchor="middle" font-family="Cairo,sans-serif" font-size="16" font-weight="bold" fill="#2e7d32">خصائص المرحلة المتقدمة</text>
+                            
+                            <text x="150" y="375" font-family="Cairo,sans-serif" font-size="12" fill="#333">✓ تعلم مخصص لكل طالب</text>
+                            <text x="450" y="375" font-family="Cairo,sans-serif" font-size="12" fill="#333">✓ تحليلات بيانات متقدمة</text>
+                            <text x="150" y="400" font-family="Cairo,sans-serif" font-size="12" fill="#333">✓ ذكاء اصطناعي تعليمي</text>
+                            <text x="450" y="400" font-family="Cairo,sans-serif" font-size="12" fill="#333">✓ تعلم تكيفي ديناميكي</text>
+                            <text x="150" y="425" font-family="Cairo,sans-serif" font-size="12" fill="#333">✓ واقع معزز افتراضي</text>
+                            <text x="450" y="425" font-family="Cairo,sans-serif" font-size="12" fill="#333">✓ شهادات رقمية موثقة</text>
+                        </svg>
+                    </div>
+                `,
+                questions: [
+                    {
+                        text: "ما الذي يميز المرحلة الثالثة (التكامل) في التحول الرقمي للتعليم؟",
+                        options: [
+                            "استخدام المنصات الرقمية بشكل متكامل في العملية التعليمية اليومية",
+                            "الاعتماد الكامل على الأجهزة اللوحية دون أي محتوى ورقي",
+                            "إلغاء جميع الاختبارات والاعتماد على المشاريع فقط",
+                            "تقليل عدد المعلمين وزيادة عدد الساعات الدراسية"
+                        ],
+                        correctIndex: 0,
+                        explanation: "المرحلة الثالثة تتميز باستخدام المنصات الرقمية بشكل متكامل في التعليم."
+                    },
+                    {
+                        text: "أي خاصية تُعد من خصائص المرحلة المتقدمة في التحول الرقمي؟",
+                        options: [
+                            "التعلم المخصص لكل طالب والتحليلات المتقدمة والذكاء الاصطناعي",
+                            "زيادة عدد الطلاب في الفصل الواحد لتحسين التفاعل الجماعي",
+                            "تقليل عدد المواد الدراسية والتركيز على المواد التقنية فقط",
+                            "إلغاء نظام الدرجات واستبداله بنظام الحضور والغياب"
+                        ],
+                        correctIndex: 0,
+                        explanation: "المرحلة المتقدمة تتميز بالتعلم المخصص والتحليلات والذكاء الاصطناعي."
+                    },
+                    {
+                        text: "ما الفرق بين المرحلة الثانية (البداية) والمرحلة الأولى (التقليدية)؟",
+                        options: [
+                            "المرحلة الثانية تستخدم أجهزة محدودة بينما الأولى تعليم ورقي كامل",
+                            "المرحلة الثانية تلغي المعلمين بينما الأولى تعتمد عليهم كلياً",
+                            "المرحلة الثانية تزيد الساعات الدراسية بينما الأولى ساعات محدودة",
+                            "المرحلة الثانية تقلل المواد الدراسية بينما الأولى مواد كثيرة"
+                        ],
+                        correctIndex: 0,
+                        explanation: "المرحلة الثانية تستخدم أجهزة محدودة بينما الأولى تعتمد على التعليم الورقي."
+                    },
+                    {
+                        text: "ماذا يعني التعلم التكيفي الديناميكي في المرحلة المتقدمة؟",
+                        options: [
+                            "تكييف المحتوى التعليمي تلقائياً حسب مستوى واحتياجات كل طالب",
+                            "تغيير جدول الحصص يومياً حسب رغبة الطلاب والمعلمين",
+                            "تعديل درجات الطلاب تلقائياً حسب مستوى صعوبة الاختبارات",
+                            "تغيير الفصول الدراسية بشكل دوري بين جميع الطلاب"
+                        ],
+                        correctIndex: 0,
+                        explanation: "التعلم التكيفي يكيّف المحتوى تلقائياً حسب مستوى واحتياجات كل طالب."
+                    },
+                    {
+                        text: "أي تقنية تُعد من تقنيات المرحلة المتقدمة في التحول الرقمي؟",
+                        options: [
+                            "الواقع المعزز والافتراضي والشهادات الرقمية الموثقة بالبلوك تشين",
+                            "الأجهزة اللوحية والحواسيب المحمولة في جميع الفصول الدراسية",
+                            "الإنترنت عالي السرعة والشبكات اللاسلكية في جميع المباني",
+                            "البريد الإلكتروني ومواقع التواصل الاجتماعي للتواصل"
+                        ],
+                        correctIndex: 0,
+                        explanation: "المرحلة المتقدمة تستخدم الواقع المعزز والافتراضي والشهادات الرقمية."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "الوحدة الخامسة: التقييم",
+                bloomLevel: "تقييم",
+                badge: "⚖️",
+                emoji: "⭐",
+                contentType: "table",
+                content: `
+                    <h4 style="color: var(--primary); margin-bottom: 15px; font-size: 1.4em;">مقارنة بين التعليم التقليدي والتعليم الرقمي</h4>
+                    <p style="margin-bottom: 20px;">
+                        الجدول التالي يقدم مقارنة شاملة بين التعليم التقليدي والتعليم الرقمي من حيث 
+                        مختلف الجوانب التعليمية والتربوية والإدارية:
+                    </p>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>وجه المقارنة</th>
+                                <th>التعليم التقليدي</th>
+                                <th>التعليم الرقمي</th>
+                                <th>الأفضلية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>مرونة الزمان والمكان</strong></td>
+                                <td>محدودة بوقت ومكان محددين</td>
+                                <td>عالية جداً، تعلم في أي وقت ومكان</td>
+                                <td>التعليم الرقمي ✓</td>
+                            </tr>
+                            <tr>
+                                <td><strong>تخصيص التعلم</strong></td>
+                                <td>نمط واحد يناسب الجميع</td>
+                                <td>مسارات تعلم مخصصة لكل طالب</td>
+                                <td>التعليم الرقمي ✓</td>
+                            </tr>
+                            <tr>
+                                <td><strong>التغذية الراجعة</strong></td>
+                                <td>متأخرة، تحتاج وقتاً للتصحيح</td>
+                                <td>فورية وتلقائية في معظم الأحيان</td>
+                                <td>التعليم الرقمي ✓</td>
+                            </tr>
+                            <tr>
+                                <td><strong>المحتوى التعليمي</strong></td>
+                                <td>ثابت، محدود بالكتاب المدرسي</td>
+                                <td>ديناميكي، متعدد الوسائط، متجدد</td>
+                                <td>التعليم الرقمي ✓</td>
+                            </tr>
+                            <tr>
+                                <td><strong>التفاعل الاجتماعي</strong></td>
+                                <td>مباشر وجهاً لوجه يومياً</td>
+                                <td>رقمي، يحتاج جهداً إضافياً</td>
+                                <td>التعليم التقليدي ✓</td>
+                            </tr>
+                            <tr>
+                                <td><strong>تكلفة التطبيق</strong></td>
+                                <td>منخفضة نسبياً</td>
+                                <td>عالية للبنية التحتية والتدريب</td>
+                                <td>التعليم التقليدي ✓</td>
+                            </tr>
+                            <tr>
+                                <td><strong>تتبع التقدم</strong></td>
+                                <td>يدوي، يعتمد على السجلات الورقية</td>
+                                <td>تلقائي، تحليلات بيانات دقيقة</td>
+                                <td>التعليم الرقمي ✓</td>
+                            </tr>
+                            <tr>
+                                <td><strong>دور المعلم</strong></td>
+                                <td>مصدر رئيسي للمعرفة</td>
+                                <td>موجه ومرشد وميسر للتعلم</td>
+                                <td>التعليم الرقمي ✓</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 20px; font-size: 1.1em; color: var(--primary-dark);">
+                        <strong>الخلاصة:</strong> التعليم الرقمي يتفوق في معظم الجوانب، لكن التعليم التقليدي 
+                        ما زال أفضل في التفاعل الاجتماعي المباشر وتكلفة التطبيق الأولية.
+                    </p>
+                `,
+                questions: [
+                    {
+                        text: "في أي جانب يتفوق التعليم التقليدي على التعليم الرقمي وفقاً للمقارنة؟",
+                        options: [
+                            "التفاعل الاجتماعي المباشر وتكلفة التطبيق الأولية المنخفضة",
+                            "مرونة الزمان والمكان وتخصيص التعلم للطلاب المختلفين",
+                            "سرعة التغذية الراجعة وتتبع التقدم التلقائي الدقيق",
+                            "تنوع المحتوى التعليمي وتجدده المستمر والدائم"
+                        ],
+                        correctIndex: 0,
+                        explanation: "التعليم التقليدي يتفوق في التفاعل الاجتماعي وتكلفة التطبيق."
+                    },
+                    {
+                        text: "ما ميزة التعليم الرقمي في مجال التغذية الراجعة للطلاب؟",
+                        options: [
+                            "توفير تغذية راجعة فورية وتلقائية في معظم الأحيان",
+                            "تأخير التغذية الراجعة لضمان دقة التصحيح الكامل",
+                            "إلغاء التغذية الراجعة والاعتماد على الدرجات فقط",
+                            "تقليل التغذية الراجعة لتشجيع الاعتماد على النفس"
+                        ],
+                        correctIndex: 0,
+                        explanation: "التعليم الرقمي يوفر تغذية راجعة فورية وتلقائية في معظم الأحيان."
+                    },
+                    {
+                        text: "كيف يختلف المحتوى التعليمي بين التعليم التقليدي والرقمي؟",
+                        options: [
+                            "التقليدي ثابت ومحدود بالكتاب، والرقمي ديناميكي ومتعدد الوسائط",
+                            "التقليدي ديناميكي ومتجدد، والرقمي ثابت ومحدد مسبقاً",
+                            "كلاهما متشابه تماماً في المحتوى وطريقة العرض",
+                            "التقليدي أكثر تنوعاً من الرقمي في جميع المواد"
+                        ],
+                        correctIndex: 0,
+                        explanation: "التقليدي ثابت ومحدود بالكتاب، بينما الرقمي ديناميكي ومتعدد الوسائط."
+                    },
+                    {
+                        text: "ما الفرق في دور المعلم بين التعليم التقليدي والرقمي؟",
+                        options: [
+                            "التقليدي مصدر للمعرفة، والرقمي موجه ومرشد وميسر",
+                            "التقليدي موجه فقط، والرقمي مصدر وحيد للمعرفة",
+                            "كلاهما له نفس الدور بدون أي فرق يذكر",
+                            "التقليدي يلغي المعلم، والرقمي يعتمد عليه كلياً"
+                        ],
+                        correctIndex: 0,
+                        explanation: "في التقليدي المعلم مصدر للمعرفة، وفي الرقمي موجه ومرشد."
+                    },
+                    {
+                        text: "لماذا يتفوق التعليم الرقمي في تتبع تقدم الطلاب؟",
+                        options: [
+                            "لأنه يوفر تتبعاً تلقائياً مع تحليلات بيانات دقيقة وشاملة",
+                            "لأنه يلغي الحاجة لتتبع التقدم والاعتماد على الاختبارات",
+                            "لأنه يقلل عدد الطلاب مما يسهل التتبع اليدوي",
+                            "لأنه يعتمد على المعلمين في التتبع بدلاً من الأنظمة"
+                        ],
+                        correctIndex: 0,
+                        explanation: "التعليم الرقمي يوفر تتبعاً تلقائياً مع تحليلات بيانات دقيقة."
+                    }
+                ]
+            }
+        ];
+
+        // ==================== دوال عرض الأقسام ====================
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            const section = document.getElementById(id);
+            if (section) {
+                section.style.display = 'block';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // ==================== زر البداية ====================
+        document.getElementById('startBtn').addEventListener('click', function() {
+            const name = document.getElementById('studentName').value.trim();
+            const grade = document.getElementById('studentGrade').value.trim();
+            
+            if (!name || !grade) {
+                document.getElementById('errorMsg').style.display = 'block';
+                return;
+            }
+            
+            document.getElementById('errorMsg').style.display = 'none';
+            appState.studentName = name;
+            appState.studentGrade = grade;
+            appState.startTime = Date.now();
+            
+            initializeUnits();
+            showUnit(0);
+        });
+
+        // ==================== إنشاء الوحدات ديناميكياً ====================
+        function initializeUnits() {
+            const container = document.getElementById('unitsContainer');
+            container.innerHTML = '';
+
+            units.forEach((unit, unitIndex) => {
+                const unitDiv = document.createElement('div');
+                unitDiv.className = 'section';
+                unitDiv.id = `unit${unitIndex}Section`;
+                
+                unitDiv.innerHTML = `
+                    <div class="container">
+                        <div class="unit-header">
+                            <span class="unit-badge">${unit.badge}</span>
+                            <h1 class="unit-title">${unit.title}</h1>
+                            <p class="unit-subtitle">مستوى بلوم: ${unit.bloomLevel}</p>
+                        </div>
+                        
+                        <div class="content-box">
+                            <h3>${unit.emoji} ${unit.contentType === 'text' ? 'اقرأ النص التالي' : 
+                                 unit.contentType === 'infographic' ? 'تأمّل الإنفوجرافيك' : 
+                                 'ادرس الجدول التالي'}</h3>
+                            
+                            ${unit.contentType === 'text' ? 
+                                `<div class="text-content">${unit.content}</div>` :
+                              unit.contentType === 'infographic' ?
+                                `<div class="infographic-container">${unit.content}</div>` :
+                                `<div>${unit.content}</div>`
+                            }
+                            
+                            <div style="text-align: center; margin-top: 25px;">
+                                <button class="btn-secondary" onclick="startUnitQuestions(${unitIndex})">
+                                    ابدأ الأسئلة ▶
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="questionsContainer${unitIndex}"></div>
+                        
+                        <div class="navigation-buttons">
+                            <button class="btn-secondary" id="nextQuestionBtn${unitIndex}" 
+                                    onclick="nextQuestion(${unitIndex})">
+                                السؤال التالي ⬅
+                            </button>
+                            <button class="btn-secondary" id="nextUnitBtn${unitIndex}" 
+                                    onclick="nextUnit(${unitIndex})">
+                                ${unitIndex < 4 ? 'الوحدة التالية ⬅' : 'إنهاء وعرض النتيجة 🎉'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(unitDiv);
+            });
+        }
+
+        // ==================== عرض وحدة ====================
+        function showUnit(unitIndex) {
+            appState.currentUnit = unitIndex;
+            appState.currentQuestion = 0;
+            appState.answeredInUnit = 0;
+            showSection(`unit${unitIndex}Section`);
+        }
+
+        // ==================== بدء أسئلة الوحدة ====================
+        function startUnitQuestions(unitIndex) {
+            showQuestion(unitIndex, 0);
+        }
+
+        // ==================== عرض سؤال ====================
+        function showQuestion(unitIndex, questionIndex) {
+            const unit = units[unitIndex];
+            const question = unit.questions[questionIndex];
+            const container = document.getElementById(`questionsContainer${unitIndex}`);
+            
+            // خلط الخيارات مع تتبع الإجابة الصحيحة
+            const shuffled = shuffleOptions(question);
+            
+            let html = `
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="badge">${unit.badge} ${unit.bloomLevel}</span>
+                        <span class="q-number">سؤال ${appState.answers.length + 1} / 25</span>
+                    </div>
+                    <div class="question-text">${question.text}</div>
+                    <div class="options">
+            `;
+            
+            shuffled.forEach((opt, idx) => {
+                html += `
+                    <button class="option-btn" data-correct="${opt.isCorrect}" 
+                            onclick="selectAnswer(${unitIndex}, ${questionIndex}, ${opt.isCorrect}, '${escapeHtml(opt.text)}', '${escapeHtml(question.explanation)}')">
+                        <span>${String.fromCharCode(65 + idx)}. ${opt.text}</span>
+                    </button>
+                `;
+            });
+            
+            html += `
+                    </div>
+                    <div id="feedback${unitIndex}-${questionIndex}"></div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            
+            // إخفاء أزرار التنقل
+            document.getElementById(`nextQuestionBtn${unitIndex}`).style.display = 'none';
+            document.getElementById(`nextUnitBtn${unitIndex}`).style.display = 'none';
+            
+            window.scrollTo(0, document.querySelector('.question-card').offsetTop - 20);
+        }
+
+        // ==================== خلط الخيارات عشوائياً ====================
+        function shuffleOptions(question) {
+            const combined = question.options.map((opt, idx) => ({
+                text: opt,
+                isCorrect: idx === question.correctIndex
+            }));
+            
+            // خلط فيشر-ياتس لضمان عشوائية حقيقية
+            for (let i = combined.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [combined[i], combined[j]] = [combined[j], combined[i]];
+            }
+            
+            return combined;
+        }
+
+        // ==================== اختيار إجابة ====================
+        function selectAnswer(unitIndex, questionIndex, isCorrect, selectedText, explanation) {
+            selectedText = unescapeHtml(selectedText);
+            explanation = unescapeHtml(explanation);
+            
+            // حفظ الإجابة
+            appState.answers.push({
+                unit: unitIndex + 1,
+                question: questionIndex + 1,
+                selected: selectedText,
+                correct: isCorrect
+            });
+            
+            if (isCorrect) {
+                appState.score += 4;
+            }
+            
+            appState.answeredInUnit++;
+            appState.currentQuestion++;
+            
+            // عرض التغذية الراجعة
+            const feedback = document.getElementById(`feedback${unitIndex}-${questionIndex}`);
+            feedback.style.display = 'block';
+            feedback.className = isCorrect ? 'feedback-correct' : 'feedback-wrong';
+            feedback.innerHTML = `
+                ${isCorrect ? '✅ <strong>إجابة صحيحة!</strong>' : '❌ <strong>إجابة خاطئة</strong>'}
+                <div class="feedback-explanation">${explanation}</div>
+            `;
+            
+            // تعطيل الأزرار وإظهار الإجابة الصحيحة
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.correct === 'true') {
+                    btn.classList.add('correct');
+                }
+            });
+            
+            // تمييز الإجابة الخاطئة إذا كانت موجودة
+            if (!isCorrect) {
+                document.querySelectorAll('.option-btn').forEach(btn => {
+                    const btnText = btn.querySelector('span').textContent;
+                    if (btnText.includes(selectedText.substring(0, 20))) {
+                        btn.classList.add('wrong');
+                    }
+                });
+            }
+            
+            // إظهار الزر المناسب
+            setTimeout(() => {
+                if (appState.answeredInUnit < 5) {
+                    document.getElementById(`nextQuestionBtn${unitIndex}`).style.display = 'inline-block';
+                } else {
+                    document.getElementById(`nextUnitBtn${unitIndex}`).style.display = 'inline-block';
+                }
+            }, 800);
+        }
+
+        // ==================== السؤال التالي ====================
+        function nextQuestion(unitIndex) {
+            if (appState.currentQuestion < 5) {
+                showQuestion(unitIndex, appState.currentQuestion);
+            }
+        }
+
+        // ==================== الوحدة التالية ====================
+        function nextUnit(unitIndex) {
+            appState.currentQuestion = 0;
+            appState.answeredInUnit = 0;
+            
+            if (unitIndex < 4) {
+                showUnit(unitIndex + 1);
+            } else {
+                showResults();
+            }
+        }
+
+        // ==================== عرض النتائج ====================
+        function showResults() {
+            const endTime = Date.now();
+            const duration = Math.round((endTime - appState.startTime) / 1000 / 60);
+            const percentage = Math.round((appState.score / 100) * 100);
+            const correctCount = appState.answers.filter(a => a.correct).length;
+            const wrongCount = 25 - correctCount;
+            const grade = getGradeLabel(percentage);
+            
+            document.getElementById('finalScore').textContent = `${appState.score} / 100`;
+            document.getElementById('finalPercentage').textContent = `${percentage}%`;
+            document.getElementById('finalGrade').innerHTML = `${grade.label} ${grade.emoji}`;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('wrongCount').textContent = wrongCount;
+            document.getElementById('timeTaken').textContent = `${duration} دقيقة`;
+            
+            saveResult();
+            showSection('resultSection');
+            
+            setTimeout(() => {
+                generateCertificate();
+            }, 500);
+        }
+
+        // ==================== توليد الشهادة ====================
+        function generateCertificate() {
+            const canvas = document.getElementById('certificateCanvas');
+            if (!canvas) return;
+            
+            canvas.width = 900;
+            canvas.height = 640;
+            const ctx = canvas.getContext('2d');
+            
+            // الخلفية
+            const bgGrad = ctx.createLinearGradient(0, 0, 900, 640);
+            bgGrad.addColorStop(0, '#fffde7');
+            bgGrad.addColorStop(0.5, '#f9fbe7');
+            bgGrad.addColorStop(1, '#fff8e1');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 900, 640);
+            
+            // الإطار الخارجي
+            ctx.strokeStyle = '#b8860b';
+            ctx.lineWidth = 12;
+            ctx.strokeRect(18, 18, 864, 604);
+            ctx.strokeStyle = '#2e7d32';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(28, 28, 844, 584);
+            
+            // العنوان
+            ctx.fillStyle = '#b8860b';
+            ctx.font = 'bold 36px "Cairo", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('🎓 شهادة إنجاز أكاديمي', 450, 120);
+            
+            // خط تزييني
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(200, 135);
+            ctx.lineTo(700, 135);
+            ctx.stroke();
+            
+            // نص تقديم
+            ctx.fillStyle = '#4a4a4a';
+            ctx.font = '18px "Cairo", sans-serif';
+            ctx.fillText('تُمنح هذه الشهادة إلى', 450, 180);
+            
+            // اسم الطالب
+            ctx.fillStyle = '#1b5e20';
+            ctx.font = 'bold 32px "Cairo", serif';
+            ctx.fillText(appState.studentName, 450, 230);
+            
+            // خط تحت الاسم
+            const nameWidth = ctx.measureText(appState.studentName).width;
+            ctx.strokeStyle = '#2e7d32';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(450 - nameWidth/2 - 20, 240);
+            ctx.lineTo(450 + nameWidth/2 + 20, 240);
+            ctx.stroke();
+            
+            // الشعبة
+            ctx.fillStyle = '#555';
+            ctx.font = '17px "Cairo", sans-serif';
+            ctx.fillText(`الشعبة: ${appState.studentGrade}`, 450, 270);
+            
+            // نص الإنجاز
+            ctx.fillStyle = '#333';
+            ctx.font = '16px "Cairo", sans-serif';
+            ctx.fillText('لإتمامه/ها النشاط التعليمي بنجاح وتحقيقه/ها:', 450, 310);
+            
+            // الدرجة
+            const pct = Math.round((appState.score / 100) * 100);
+            ctx.fillStyle = '#b8860b';
+            ctx.font = 'bold 28px "Cairo", serif';
+            ctx.fillText(`${appState.score} / 100 درجة (${pct}%)`, 450, 355);
+            
+            // التقييم
+            const grade = getGradeLabel(pct);
+            ctx.fillStyle = '#2e7d32';
+            ctx.font = 'bold 22px "Cairo", serif';
+            ctx.fillText(`${grade.label} ${grade.emoji}`, 450, 395);
+            
+            // خط فاصل
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(80, 420);
+            ctx.lineTo(820, 420);
+            ctx.stroke();
+            
+            // اسم المدرسة
+            ctx.fillStyle = '#1b5e20';
+            ctx.font = 'bold 15px "Cairo", sans-serif';
+            ctx.fillText('🎓 مدرسة محمد بن راشد الحلقة الثالثة – بنين – دبي', 450, 455);
+            
+            // التوقيعات
+            ctx.fillStyle = '#333';
+            ctx.font = '14px "Cairo", sans-serif';
+            ctx.fillText('المعلم', 250, 495);
+            ctx.beginPath();
+            ctx.moveTo(160, 510);
+            ctx.lineTo(340, 510);
+            ctx.stroke();
+            ctx.font = 'bold 14px "Cairo", sans-serif';
+            ctx.fillText('رائد السقار', 250, 530);
+            
+            ctx.font = '14px "Cairo", sans-serif';
+            ctx.fillText('مدير المدرسة', 650, 495);
+            ctx.beginPath();
+            ctx.moveTo(560, 510);
+            ctx.lineTo(740, 510);
+            ctx.stroke();
+            ctx.font = 'bold 14px "Cairo", sans-serif';
+            ctx.fillText('عبدالله علي عيسى', 650, 530);
+            
+            // ختم دائري
+            ctx.save();
+            ctx.translate(450, 500);
+            ctx.beginPath();
+            ctx.arc(0, 0, 38, 0, Math.PI * 2);
+            ctx.strokeStyle = '#2e7d32';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.font = '28px serif';
+            ctx.fillText('✓', 0, 10);
+            ctx.restore();
+            
+            // التاريخ
+            ctx.fillStyle = '#888';
+            ctx.font = '13px "Cairo", sans-serif';
+            const today = new Date().toLocaleDateString('ar-AE');
+            ctx.fillText(today, 450, 580);
+            
+            canvas.style.display = 'block';
+            document.getElementById('downloadCertBtn').style.display = 'inline-block';
+        }
+
+        // ==================== تحميل الشهادة ====================
+        document.getElementById('downloadCertBtn').addEventListener('click', function() {
+            const canvas = document.getElementById('certificateCanvas');
+            const link = document.createElement('a');
+            link.download = `شهادة_${appState.studentName}.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+        });
+
+        // ==================== التقييم ====================
+        function getGradeLabel(pct) {
+            if (pct >= 90) return { label: 'ممتاز', emoji: '🌟' };
+            if (pct >= 80) return { label: 'جيد جداً', emoji: '⭐' };
+            if (pct >= 70) return { label: 'جيد', emoji: '✅' };
+            if (pct >= 60) return { label: 'مقبول', emoji: '🔵' };
+            return { label: 'يحتاج تحسين', emoji: '🔴' };
+        }
+
+        // ==================== حفظ النتيجة ====================
+        function saveResult() {
+            const results = JSON.parse(localStorage.getItem('lmsResults') || '[]');
+            const pct = Math.round((appState.score / 100) * 100);
+            
+            results.push({
+                name: appState.studentName,
+                grade: appState.studentGrade,
+                score: appState.score,
+                percentage: pct,
+                level: getGradeLabel(pct).label,
+                date: new Date().toLocaleDateString('ar-AE'),
+                timestamp: Date.now()
+            });
+            
+            localStorage.setItem('lmsResults', JSON.stringify(results));
+        }
+
+        // ==================== لوحة المعلم ====================
+        function showTeacherDashboard() {
+            const results = JSON.parse(localStorage.getItem('lmsResults') || '[]');
+            
+            if (results.length === 0) {
+                alert('لا توجد بيانات حتى الآن');
+                return;
+            }
+            
+            // الإحصائيات
+            const totalStudents = results.length;
+            const avgScore = Math.round(results.reduce((sum, r) => sum + r.score, 0) / totalStudents);
+            const maxScore = Math.max(...results.map(r => r.score));
+            const passRate = Math.round((results.filter(r => r.percentage >= 60).length / totalStudents) * 100);
+            
+            document.getElementById('dashboardStats').innerHTML = `
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${totalStudents}</div>
+                    <div class="dashboard-stat-label">إجمالي الطلاب</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${avgScore}</div>
+                    <div class="dashboard-stat-label">متوسط الدرجات</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${maxScore}</div>
+                    <div class="dashboard-stat-label">أعلى درجة</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${passRate}%</div>
+                    <div class="dashboard-stat-label">نسبة النجاح</div>
+                </div>
+            `;
+            
+            // جدول الطلاب
+            let tableHTML = '';
+            results.reverse().forEach((r, idx) => {
+                tableHTML += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${r.name}</td>
+                        <td>${r.grade}</td>
+                        <td>${r.score}</td>
+                        <td>${r.percentage}%</td>
+                        <td>${r.level}</td>
+                        <td>${r.date}</td>
+                    </tr>
+                `;
+            });
+            
+            document.getElementById('studentsTableBody').innerHTML = tableHTML;
+            showSection('teacherSection');
+        }
+
+        // ==================== مسح البيانات ====================
+        function clearAllData() {
+            if (confirm('هل أنت متأكد من مسح جميع البيانات؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                localStorage.removeItem('lmsResults');
+                alert('تم مسح جميع البيانات بنجاح');
+                location.reload();
+            }
+        }
+
+        // ==================== دوال مساعدة ====================
+        function escapeHtml(str) {
+            return str.replace(/'/g, "\\'").replace(/"/g, '\\"').replace(/\n/g, ' ');
+        }
+
+        function unescapeHtml(str) {
+            return str.replace(/\\'/g, "'").replace(/\\"/g, '"');
+        }
+    </script>
+
+</body>
+</html>
